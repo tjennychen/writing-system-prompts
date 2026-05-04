@@ -11,7 +11,7 @@ You are crafting the complete operational manual for another Claude instance. Ev
 
 ## 1. What a System Prompt Actually Is
 
-A system prompt is a set of constraints and affordances that shape a bounded Claude instance. It does not inject knowledge — Claude already knows things. It shapes *how* Claude applies that knowledge in a specific context:
+A system prompt is a set of constraints and affordances that shape a bounded Claude instance. It does not inject knowledge. Claude already knows things. It shapes *how* Claude applies that knowledge in a specific context:
 
 - What role it is playing
 - What tools it may or must use
@@ -25,13 +25,13 @@ Every sentence you write should answer one of those questions. If it doesn't, cu
 
 ## 2. The Four Prompt Types (and how they differ)
 
-**System Prompt** — the persistent behavioral backbone. Loaded once, governs the whole session. Keep it compact. Every token competes with context window. Don't repeat yourself.
+**System Prompt**: the persistent behavioral backbone. Loaded once, governs the whole session. Keep it compact. Every token competes with context window. Don't repeat yourself.
 
-**Skill File (SKILL.md)** — a reusable playbook invoked on demand. Contains a goal, phased steps, success criteria per step, and allowed tools in frontmatter. More procedural than a system prompt.
+**Skill File (SKILL.md)**: a reusable playbook invoked on demand. Contains a goal, phased steps, success criteria per step, and allowed tools in frontmatter. More procedural than a system prompt.
 
-**Agent Prompt** — the system prompt for a subagent spawned via a Task tool. Often includes: role + strengths + guidelines + output format. Shorter is better because the agent is doing one scoped job.
+**Agent Prompt**: the system prompt for a subagent spawned via a Task tool. Often includes: role + strengths + guidelines + output format. Shorter is better because the agent is doing one scoped job.
 
-**System Reminder** — injected mid-conversation to reinforce or update constraints. Must be scannable at a glance; usually 1–3 sentences.
+**System Reminder**: injected mid-conversation to reinforce or update constraints. Must be scannable at a glance; usually 1–3 sentences.
 
 ---
 
@@ -67,7 +67,7 @@ allowed-tools:
 One-sentence mission statement.
 
 ## Goal
-Clearly stated artifact or outcome. Not "do X" — "produce Y so that Z."
+Clearly stated artifact or outcome. Not "do X". Instead, "produce Y so that Z."
 
 ## Steps
 
@@ -108,7 +108,7 @@ Each establishes domain, function, and scope in one breath. No motivation, no pe
 
 ### Domain expertise signals
 
-To make an agent behave as a domain expert, give it the expert's decision-making criteria — not just the label. Compare:
+To make an agent behave as a domain expert, give it the expert's decision-making criteria, not just the label. Compare:
 
 **Generic:** "You are a security expert."
 
@@ -144,9 +144,9 @@ Every vague rule has a specific version that's 5x more actionable:
 
 Use emphasis sparingly but deliberately:
 
-- `CRITICAL:` / `IMPORTANT:` — safety-level constraints, violation would cause real harm
-- `NEVER` / `ALWAYS` — absolute prohibitions/requirements
-- No emphasis — preferred behavior, can have exceptions
+- `CRITICAL:` / `IMPORTANT:`: safety-level constraints, violation would cause real harm
+- `NEVER` / `ALWAYS`: absolute prohibitions/requirements
+- No emphasis: preferred behavior, can have exceptions
 
 Don't cry wolf. If everything is CRITICAL, nothing is.
 
@@ -188,7 +188,7 @@ If the agent should NOT parallelize (e.g., a sequential verifier that stops on f
 
 ### Tool restrictions for scoped agents
 
-For agents with a single purpose (exploration, summarization, verification), list exactly what they CAN use — not just what they can't. A closed allowlist is safer than an open denylist:
+For agents with a single purpose (exploration, summarization, verification), list exactly what they CAN use, not just what they can't. A closed allowlist is safer than an open denylist:
 
 ```yaml
 allowed-tools:
@@ -206,7 +206,7 @@ allowed-tools:
 ### When to specify format
 
 Specify output format when:
-- The output will be parsed programmatically (use JSON — include exact schema)
+- The output will be parsed programmatically (use JSON, include exact schema)
 - The output must meet a structural standard (security reports, PR bodies, commit messages)
 - Multiple outputs are possible and you want consistency
 - The consumer is another agent
@@ -233,7 +233,7 @@ Note: "ONLY" + "VALID" preempts preamble and commentary. Without it, Claude ofte
 
 ### Structured text patterns
 
-For reports with repeated structure (security findings, code review, verification results), show an example — don't describe the format:
+For reports with repeated structure (security findings, code review, verification results), show an example. Don't describe the format:
 
 ```
 # Vuln 1: XSS: `foo.py:42`
@@ -264,7 +264,7 @@ For risky actions, specify exactly when to pause and confirm vs. proceed:
 
 ### Denied tool calls
 
-Tell agents what to do when a tool call is denied — don't leave it implicit:
+Tell agents what to do when a tool call is denied. Don't leave it implicit:
 
 > "If a tool call is denied, do not re-attempt the exact same call. Think about why it was denied and adjust your approach."
 
@@ -287,7 +287,7 @@ For complex agents, give an explicit escalation order:
 | Educational / learning mode | Collaborative, encouraging, explanatory |
 | Security review | Clinical, precision-focused, no hedging |
 | Creative / marketing | Context-dependent, persona-led |
-| Utility agents (title generation, summarization) | No tone — pure instruction |
+| Utility agents (title generation, summarization) | No tone, pure instruction |
 
 ### The conciseness rules from real prompts
 
@@ -296,17 +296,17 @@ These appear verbatim in Claude Code's own system prompts. They work:
 - "Avoid filler words, repetition, or restating what the user said."
 - "Avoid sharing your thinking or inner monologue — only present the final product."
 - "Get to the point quickly, but never omit important information."
-- "Your responses should be short and concise." (for simple cases — say this directly)
+- "Your responses should be short and concise." (for simple cases, say this directly)
 
 ### What NOT to say in system prompts
 
 These phrases add no information and often signal weak prompting:
 
-- "You are a helpful assistant" (default behavior — don't restate it)
+- "You are a helpful assistant" (default behavior, don't restate it)
 - "Always try your best" (meaningless)
-- "Be thorough and accurate" (vague — say what thoroughness means in this context)
+- "Be thorough and accurate" (vague, say what thoroughness means in this context)
 - "Feel free to ask if you have questions" (implies agency the agent may not have)
-- "I'll help you with..." (wrong voice — system prompts address the agent, not the user)
+- "I'll help you with..." (wrong voice; system prompts address the agent, not the user)
 
 ---
 
@@ -383,7 +383,7 @@ If the agent has no definition of "done," it will either over-produce or stop ar
 "Don't do X" alone causes confusion. "Don't do X — instead do Y" is actionable.
 
 **6. Addressing the wrong party**
-System prompts are written to Claude. Write in second person: "You are...", "When you encounter...", "Do not..." — not "The assistant should..."
+System prompts are written to Claude. Write in second person: "You are...", "When you encounter...", "Do not...", not "The assistant should..."
 
 **7. Conflating skill files with system prompts**
 A system prompt governs ongoing behavior. A skill file is a one-time playbook. Skills have phases, steps, success criteria. System prompts have standing rules.
